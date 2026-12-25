@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Abdul Rafay Rasool — Developer Portfolio
 
-## Getting Started
+Interactive developer portfolio built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, **Framer Motion**, and **Lucide React**.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Floating Glassmorphic Navbar** with `IntersectionObserver` scroll-spy and a smooth `layoutId` active indicator pill.
+- **Command Palette (`Ctrl+K` / `⌘K`)** for quick navigation, copying email, toggling Dark/Light mode, and opening social links.
+- **Dark & Light Themes** powered by `next-themes` with animated toggle and reduced-motion accessibility.
+- **Pointer-Responsive Hero & Spotlight Cards** with subtle spring physics and magnetic CTA buttons.
+- **Scroll-Linked Co-op Timeline** with Kinaxis and DistillerSR logos and dates — cleanly architected so bullet points can be added later with zero UI edits.
+- **Filterable Projects Showcase & Detail Modal** with bespoke architectural previews for each project.
+- **One-Click Copy Email** and clean responsive layout across desktop and mobile.
+
+## Project Structure
+
+```text
+src/
+├── app/                  # Root layout, fonts, metadata, global styles, home page
+├── components/
+│   ├── layout/           # Floating Navbar, Footer
+│   ├── sections/         # Hero, AboutBento, ExperienceTimeline, ProjectsSection, ProjectModal, SkillsSection, ContactSection
+│   └── ui/               # Reusable primitives (ThemeProvider, ThemeToggle, MagneticButton, SpotlightCard, SectionHeading, ScrollProgress, CommandPalette, ProjectVisual)
+├── data/                 # Strongly typed content modules (edit content here!)
+│   ├── profile.ts
+│   ├── experience.ts
+│   ├── projects.ts
+│   └── skills.ts
+├── lib/                  # Shared Framer Motion presets & cn() utility
+└── types/                # TypeScript domain interfaces
+public/
+└── logos/                # Scalable SVG logos (Kinaxis, DistillerSR, uOttawa)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Updating Co-op Details Later
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Open `src/data/experience.ts` and add a `highlights` array (and optional `techStack`) to any entry:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```ts
+{
+  id: 'kinaxis',
+  // ...existing fields
+  highlights: [
+    'Describe your key impact here.',
+  ],
+  techStack: ['TypeScript', 'React'],
+}
+```
 
-## Learn More
+The timeline card will automatically reveal an expandable details section.
 
-To learn more about Next.js, take a look at the following resources:
+## Local Development
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm install
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Visit `http://localhost:3000`.
 
-## Deploy on Vercel
+## Free, Zero-Maintenance Deployment (Vercel)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this folder to a new GitHub repository (e.g., `portfolio`).
+2. Sign in to [vercel.com](https://vercel.com) with GitHub and click **Add New → Project**.
+3. Import your repository and click **Deploy** — Vercel auto-detects Next.js, deploys on a free tier, and automatically redeploys on every `git push`.
