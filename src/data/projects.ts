@@ -10,7 +10,6 @@ export const projects: ProjectItem[] = [
     techStack: ['Kotlin', 'Spring Boot', 'Angular', 'PostgreSQL', 'Docker'],
     repoUrl: 'https://github.com/abdulrasool05/hiking-event-management-system',
     featured: true,
-    accent: 'sage',
     visualType: 'hiking',
   },
   {
@@ -22,7 +21,6 @@ export const projects: ProjectItem[] = [
     techStack: ['Java', 'JSP', 'PostgreSQL', 'SQL', 'Bootstrap'],
     repoUrl: 'https://github.com/abdulrasool05/e-hotels',
     featured: true,
-    accent: 'sand',
     visualType: 'hotel',
   },
   {
@@ -33,7 +31,6 @@ export const projects: ProjectItem[] = [
       'Python machine learning pipeline using XGBoost and Scikit-learn to forecast Fantasy Premier League player points and optimize weekly squad selection from 150,000+ historical match records.',
     techStack: ['Python', 'XGBoost', 'Scikit-learn', 'Pandas', 'NumPy'],
     repoUrl: 'https://github.com/abdulrasool05/FPL_Points_Predictor',
-    accent: 'terracotta',
     visualType: 'fpl',
   },
   {
@@ -46,7 +43,6 @@ export const projects: ProjectItem[] = [
     repoUrl: 'https://github.com/abdulrasool05/TimelyTransitClient',
     secondaryRepoUrl: 'https://github.com/abdulrasool05/TimelyTransitBackend',
     secondaryRepoLabel: 'Backend Repo',
-    accent: 'slate',
     visualType: 'transit',
   },
 ];

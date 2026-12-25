@@ -41,17 +41,11 @@ export interface ExperienceItem {
   logoFit?: 'icon' | 'wordmark';
   accentColor: string;
   url?: string;
-  /**
-   * Optional details intentionally omitted for now.
-   * Populate `highlights` (and optionally `techStack`) later to automatically
-   * enable expandable bullet points inside the timeline card.
-   */
   highlights?: string[];
   techStack?: string[];
 }
 
 export type ProjectCategory = 'Full-Stack' | 'Database' | 'ML / Data';
-export type ProjectAccent = 'terracotta' | 'sand' | 'sage' | 'slate';
 export type ProjectVisualType = 'hiking' | 'hotel' | 'fpl' | 'transit';
 
 export interface ProjectItem {
@@ -66,7 +60,6 @@ export interface ProjectItem {
   secondaryRepoLabel?: string;
   liveUrl?: string;
   featured?: boolean;
-  accent: ProjectAccent;
   visualType: ProjectVisualType;
 }
 

@@ -65,7 +65,6 @@ export function SpotlightCard({
         className
       )}
     >
-      {/* Zero-rerender spring-damped specular sheen */}
       <motion.div
         aria-hidden="true"
         style={{ background: spotlightBg }}

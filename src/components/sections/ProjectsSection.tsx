@@ -17,13 +17,11 @@ export function ProjectsSection() {
       id="projects"
       className="relative scroll-mt-20 overflow-hidden"
     >
-      {/* Subtle studio ocean ambient lighting behind projects */}
       <OceanContours variant="subtle" />
 
       <div className="relative z-10 mx-auto max-w-6xl px-6 py-20 sm:py-24">
         <SectionHeading title="Projects" />
 
-        {/* Concentric Bezel 2-column Studio Card Grid */}
         <motion.div
           variants={staggerContainer}
           initial="hidden"
@@ -38,14 +36,12 @@ export function ProjectsSection() {
               className="flex"
             >
               <SpotlightCard className="flex h-full w-full flex-col">
-                {/* Concentric recessed visual stage (R_outer=22px, p=10px -> R_inner=12px) */}
                 <div className="p-2.5 pb-0">
                   <div className="relative overflow-hidden rounded-[13px] shadow-inner ring-1 ring-slate-900/10 ring-inset dark:ring-white/12">
                     <ProjectVisual
                       type={project.visualType}
                       className="border-b-0 transition-transform duration-500 ease-out group-hover:scale-[1.018]"
                     />
-                    {/* Subtle optical top glass lip inside visual stage */}
                     <div
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent"
@@ -67,7 +63,6 @@ export function ProjectsSection() {
                     {project.summary}
                   </p>
 
-                  {/* Tactile specular keycap tech pills */}
                   <div className="mt-5 flex flex-wrap gap-1.5">
                     {project.techStack.map((tech) => (
                       <span
@@ -79,7 +74,6 @@ export function ProjectsSection() {
                     ))}
                   </div>
 
-                  {/* Tactile repository action pills */}
                   <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-slate-900/8 pt-4 dark:border-sky-200/10">
                     <a
                       href={project.repoUrl}
@@ -112,7 +106,6 @@ export function ProjectsSection() {
         </motion.div>
       </div>
 
-      {/* Bottom sculpted arch wave into Skills */}
       <SectionWave
         variant="arch"
         fillClassName="fill-[#E8F1FC] dark:fill-[#081224]"

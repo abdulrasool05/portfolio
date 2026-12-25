@@ -1,20 +1,6 @@
 import type { ExperienceItem } from '@/types/portfolio';
 
-/**
- * Co-op experience entries.
- *
- * Intentionally keeping cards clean with company logo, name, role, location,
- * and dates only for now. When you're ready to add details for any term, simply
- * add a `highlights` array (and optional `techStack`) below:
- *
- *   highlights: [
- *     'Describe your impact here.',
- *   ],
- *   techStack: ['TypeScript', 'React'],
- *
- * The ExperienceTimeline component will automatically enable expandable
- * details once `highlights` is non-empty.
- */
+
 export const experiences: ExperienceItem[] = [
   {
     id: 'kinaxis',

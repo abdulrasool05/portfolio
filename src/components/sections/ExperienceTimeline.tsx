@@ -45,25 +45,21 @@ export function ExperienceTimeline() {
 
       <div className="relative z-10 mx-auto max-w-6xl px-6 py-20 sm:py-24">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
-          {/* Left 4 columns: Sticky editorial section anchor */}
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
               <SectionHeading title="Experience" showRule={false} className="mb-0" />
             </div>
           </div>
 
-          {/* Right 8 columns: Scroll-illuminated spine + sibling-dimming ledger cards */}
           <div
             ref={containerRef}
             onMouseLeave={() => setHoveredId(null)}
             className="relative pl-8 sm:pl-11 lg:col-span-8"
           >
-            {/* Precision vertical hairline spine */}
             <div
               aria-hidden="true"
               className="absolute top-4 bottom-4 left-[11px] w-[2px] rounded-full bg-slate-900/10 sm:left-[15px] dark:bg-sky-200/10"
             />
-            {/* Scroll-linked glowing cobalt-to-ice-blue progress spine */}
             <motion.div
               aria-hidden="true"
               style={{ height: railHeight }}
@@ -85,7 +81,6 @@ export function ExperienceTimeline() {
         </div>
       </div>
 
-      {/* Wave transition into Projects */}
       <SectionWave
         variant="soft"
         fillClassName="fill-[#F5F8FC] dark:fill-[#050A14]"
@@ -118,7 +113,6 @@ function TimelineItem({ item, isDimmed, isFocused, onHover }: TimelineItemProps)
         isDimmed ? 'opacity-55' : 'opacity-100'
       )}
     >
-      {/* Luminous ice-blue timeline node */}
       <span
         aria-hidden="true"
         className={cn(
@@ -140,7 +134,6 @@ function TimelineItem({ item, isDimmed, isFocused, onHover }: TimelineItemProps)
 
       <SpotlightCard className="p-5 sm:px-6 sm:py-5">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          {/* Official logo in specular bezel + company + role */}
           <div className="flex items-center gap-4">
             {isWordmark ? (
               <div className="flex h-12 w-28 shrink-0 items-center justify-center rounded-xl border border-slate-900/8 bg-white px-2.5 py-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2px_8px_rgba(15,23,42,0.06)] sm:h-13 sm:w-32 dark:border-white/15">
@@ -191,13 +184,11 @@ function TimelineItem({ item, isDimmed, isFocused, onHover }: TimelineItemProps)
             </div>
           </div>
 
-          {/* Subtle optical leader line on desktop */}
           <span
             aria-hidden="true"
             className="mx-3 hidden h-px flex-1 bg-gradient-to-r from-transparent via-slate-900/10 to-transparent md:block dark:via-sky-200/12"
           />
 
-          {/* Specular tabular-nums date pill (+ future expandable toggle) */}
           <div className="flex items-center gap-2 self-start sm:self-center">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-500/20 bg-blue-500/[0.08] px-3.5 py-1.5 font-mono text-xs font-medium tabular-nums text-blue-700 shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] dark:border-sky-400/22 dark:bg-sky-400/[0.11] dark:text-sky-200 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]">
               <Calendar className="h-3.5 w-3.5" />
@@ -223,7 +214,6 @@ function TimelineItem({ item, isDimmed, isFocused, onHover }: TimelineItemProps)
           </div>
         </div>
 
-        {/* Future-ready expandable details (hidden until `highlights` is populated) */}
         <AnimatePresence initial={false}>
           {hasDetails && expanded && (
             <motion.div

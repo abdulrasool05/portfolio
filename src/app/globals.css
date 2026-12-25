@@ -21,7 +21,6 @@
   }
 }
 
-/* Desaturated monochrome analog film grain (anti-banding optical dither) */
 .atmospheric-grain {
   position: fixed;
   inset: 0;
@@ -38,7 +37,6 @@
   opacity: 0.036;
 }
 
-/* Machined Studio Glass: top specular glint + directional masked refraction rim */
 .studio-glass {
   position: relative;
   background: linear-gradient(
@@ -116,7 +114,6 @@
   }
 }
 
-/* Smooth custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }

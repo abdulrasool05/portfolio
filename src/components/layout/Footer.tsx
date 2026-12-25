@@ -34,7 +34,6 @@ export function Footer() {
             Get in touch
           </span>
 
-          {/* One-click blur-morph Copy Email pill */}
           <motion.button
             type="button"
             onClick={handleCopy}
@@ -71,7 +70,6 @@ export function Footer() {
             </AnimatePresence>
           </motion.button>
 
-          {/* Direct mailto action icon */}
           <a
             href={`mailto:${profile.email}`}
             aria-label="Send email"

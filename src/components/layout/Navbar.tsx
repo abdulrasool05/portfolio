@@ -80,12 +80,10 @@ export function Navbar() {
   return (
     <>
       <header className="pointer-events-none fixed inset-x-0 top-4 z-40 flex flex-col items-center px-4">
-        {/* Unified Floating Liquid-Glass Capsule Dock */}
         <nav
           aria-label="Primary navigation"
           className="studio-glass pointer-events-auto flex items-center gap-1.5 rounded-full px-2 py-1.5"
         >
-          {/* Desktop navigation links */}
           <ul className="hidden items-center gap-0.5 md:flex">
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.id;
@@ -115,7 +113,6 @@ export function Navbar() {
             })}
           </ul>
 
-          {/* Mobile menu button */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -126,13 +123,11 @@ export function Navbar() {
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
 
-          {/* Subtle optical divider */}
           <span
             aria-hidden="true"
             className="mx-1 h-4 w-px bg-slate-900/10 dark:bg-sky-200/15"
           />
 
-          {/* Search palette + Theme toggle */}
           <div className="flex items-center gap-1.5">
             <button
               type="button"
@@ -152,7 +147,6 @@ export function Navbar() {
           </div>
         </nav>
 
-        {/* Mobile menu dropdown */}
         <AnimatePresence>
           {mobileOpen && (
             <motion.div
