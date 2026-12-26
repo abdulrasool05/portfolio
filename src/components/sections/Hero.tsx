@@ -1,7 +1,8 @@
 'use client';
 
+import { useState } from 'react';
 import Image from 'next/image';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { profile } from '@/data/profile';
 import { MagneticButton } from '@/components/ui/MagneticButton';
@@ -148,28 +149,7 @@ export function Hero() {
             style={{ y: portraitParallaxY }}
             className="lg:col-span-5"
           >
-            <div className="group relative mx-auto max-w-sm lg:max-w-[395px]">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -inset-3 rounded-[2.2rem] bg-gradient-to-tr from-blue-600/28 via-sky-400/20 to-cyan-300/12 opacity-75 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
-              />
-              <div className="studio-glass relative rounded-[28px] p-2.5">
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[18px] bg-[#0B172C] ring-1 ring-slate-900/10 ring-inset dark:ring-white/15">
-                  <Image
-                    src={profile.portraitPath}
-                    alt={profile.name}
-                    fill
-                    sizes="(max-width: 1024px) 88vw, 395px"
-                    className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-                    priority
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 rounded-[18px] bg-gradient-to-t from-[#050A14]/35 via-transparent to-white/[0.04] ring-1 ring-white/20 ring-inset"
-                  />
-                </div>
-              </div>
-            </div>
+            <PortraitFrame src={profile.portraitPath} alt={profile.name} />
           </motion.div>
         </motion.div>
       </div>
@@ -180,5 +160,90 @@ export function Hero() {
         secondaryFillClassName="fill-blue-500/12 dark:fill-sky-400/12"
       />
     </section>
+  );
+}
+
+function PortraitFrame({ src, alt }: { src: string; alt: string }) {
+  const [isFlat, setIsFlat] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+  const shouldSlant = !isFlat && !prefersReducedMotion;
+
+  return (
+    <div
+      onMouseEnter={() => setIsFlat(true)}
+      onMouseLeave={() => setIsFlat(false)}
+      className="group relative mx-auto max-w-sm [perspective:950px] lg:max-w-[395px]"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-3 rounded-[2.2rem] bg-gradient-to-tr from-blue-600/28 via-sky-400/20 to-cyan-300/12 opacity-75 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
+      />
+
+      <motion.div
+        initial={false}
+        animate={
+          shouldSlant
+            ? { rotateY: -16, rotateX: 2, rotateZ: 2.5, scale: 1 }
+            : { rotateY: 0, rotateX: 0, rotateZ: 0, scale: isFlat && !prefersReducedMotion ? 1.015 : 1 }
+        }
+        transition={{ type: 'spring', stiffness: 170, damping: 22, mass: 0.8 }}
+        style={{ transformStyle: 'preserve-3d' }}
+        className="relative rounded-[28px] p-2.5"
+      >
+        {[7, 6, 5, 4, 3, 2, 1].map((i) => {
+          const isBackEdge = i === 7;
+          return (
+            <motion.div
+              key={i}
+              aria-hidden="true"
+              initial={false}
+              animate={
+                shouldSlant
+                  ? { x: i * 0.85, y: i * 0.1, z: -i * 1.5 }
+                  : { x: 0, y: 0, z: 0 }
+              }
+              transition={{ type: 'spring', stiffness: 170, damping: 22, mass: 0.8 }}
+              className={
+                isBackEdge
+                  ? 'pointer-events-none absolute inset-0 rounded-[28px] border border-slate-400/40 bg-white/35 shadow-[0_28px_60px_-14px_rgba(15,35,75,0.3)] dark:border-white/25 dark:bg-white/[0.04] dark:shadow-[0_36px_74px_-14px_rgba(2,6,18,0.95)]'
+                  : 'pointer-events-none absolute inset-0 rounded-[28px] border border-slate-400/20 border-r-slate-500/30 bg-white/30 dark:border-white/[0.07] dark:border-r-white/[0.18] dark:bg-white/[0.025]'
+              }
+            />
+          );
+        })}
+
+        <div
+          aria-hidden="true"
+          style={{ position: 'absolute', transform: 'translateZ(0px)' }}
+          className="studio-glass pointer-events-none inset-0 rounded-[28px] transition-shadow duration-500 group-hover:shadow-[0_26px_58px_-14px_rgba(15,35,75,0.2)] dark:group-hover:shadow-[0_32px_68px_-14px_rgba(2,6,18,0.92)]"
+        />
+
+        <div
+          style={{ transform: 'translateZ(1px)' }}
+          className="relative aspect-[4/5] w-full overflow-hidden rounded-[18px] bg-[#0B172C] shadow-[inset_0_2px_10px_rgba(0,0,0,0.35)] ring-1 ring-slate-900/10 ring-inset dark:ring-white/15"
+        >
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            sizes="(max-width: 1024px) 88vw, 395px"
+            className="object-cover object-top"
+            priority
+          />
+
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-0 rounded-[18px] bg-gradient-to-br from-white/18 via-sky-200/[0.06] to-transparent mix-blend-soft-light transition-opacity duration-500 dark:from-sky-100/16 dark:via-sky-300/[0.04] dark:mix-blend-screen ${
+              shouldSlant ? 'opacity-100' : 'opacity-25'
+            }`}
+          />
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-[18px] bg-gradient-to-t from-[#050A14]/35 via-transparent to-white/[0.04] ring-1 ring-white/20 ring-inset"
+          />
+        </div>
+      </motion.div>
+    </div>
   );
 }

@@ -35,8 +35,8 @@ export function ProjectsSection() {
               variants={fadeUp}
               className="flex"
             >
-              <SpotlightCard className="flex h-full w-full flex-col">
-                <div className="p-2.5 pb-0">
+              <SpotlightCard tilt className="flex h-full w-full flex-col">
+                <div className="p-2.5 pb-0 [transform:translateZ(14px)]">
                   <div className="relative overflow-hidden rounded-[13px] shadow-inner ring-1 ring-slate-900/10 ring-inset dark:ring-white/12">
                     <ProjectVisual
                       type={project.visualType}
